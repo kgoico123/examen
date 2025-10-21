@@ -1,0 +1,8 @@
+/* Estilos básicos para la tabla de familias */
+.mat-elevation-z8 {
+  /* Estilos básicos para la tabla de familias */
+  margin-top: 20px;
+}
+button[mat-fab] {
+  margin-top: 20px;
+}

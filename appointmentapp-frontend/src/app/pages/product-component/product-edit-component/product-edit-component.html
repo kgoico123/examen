@@ -1,0 +1,91 @@
+<form class="example-container" [formGroup] = "form" (submit)="persist()">
+    <h2>{{ isEdit ? 'Editar Producto' : 'Nuevo Producto' }}</h2>
+    
+    <div [hidden]="true">
+        <mat-form-field>
+            <input matInput placeholder="Product ID" formControlName="idProduct">
+        </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Nombre</mat-label>
+        <input matInput placeholder="Nombre del producto" formControlName="name" required>
+        <mat-error *ngIf="form.get('name')?.hasError('required')">El nombre es requerido</mat-error>
+        <mat-error *ngIf="form.get('name')?.hasError('minlength')">Debe tener al menos 3 caracteres</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput placeholder="Descripción del producto" formControlName="description" required rows="3"></textarea>
+        <mat-error *ngIf="form.get('description')?.hasError('required')">La descripción es requerida</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Presentación</mat-label>
+        <input matInput placeholder="Ej: Caja x 100 tabletas" formControlName="presentation" required>
+        <mat-error *ngIf="form.get('presentation')?.hasError('required')">La presentación es requerida</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Precio Unitario</mat-label>
+        <input matInput placeholder="0.00" formControlName="unitPrice" type="number" step="0.01" required>
+        <mat-error *ngIf="form.get('unitPrice')?.hasError('required')">El precio es requerido</mat-error>
+        <mat-error *ngIf="form.get('unitPrice')?.hasError('min')">El precio debe ser mayor a 0</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Stock</mat-label>
+        <input matInput placeholder="0" formControlName="stock" type="number" required>
+        <mat-error *ngIf="form.get('stock')?.hasError('required')">El stock es requerido</mat-error>
+        <mat-error *ngIf="form.get('stock')?.hasError('min')">El stock debe ser mayor o igual a 0</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Fecha de Expiración</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="expired" placeholder="Seleccione una fecha" required>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="form.get('expired')?.hasError('required')">La fecha de expiración es requerida</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Categoría</mat-label>
+        <mat-select formControlName="idCategory" required>
+            <mat-option *ngFor="let category of categories" [value]="category.idCategory">
+                {{ category.name }}
+            </mat-option>
+        </mat-select>
+        <mat-error *ngIf="form.get('idCategory')?.hasError('required')">La categoría es requerida</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Familia</mat-label>
+        <mat-select formControlName="idFamily" required>
+            <mat-option *ngFor="let family of families" [value]="family.idFamily">
+                {{ family.name }}
+            </mat-option>
+        </mat-select>
+        <mat-error *ngIf="form.get('idFamily')?.hasError('required')">La familia es requerida</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Laboratorio</mat-label>
+        <mat-select formControlName="idLaboratory" required>
+            <mat-option *ngFor="let laboratory of laboratories" [value]="laboratory.idLaboratory">
+                {{ laboratory.name }}
+            </mat-option>
+        </mat-select>
+        <mat-error *ngIf="form.get('idLaboratory')?.hasError('required')">El laboratorio es requerido</mat-error>
+    </mat-form-field>
+
+    <div class="button-group">
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+            <mat-icon>done</mat-icon>
+            <span>Guardar</span>
+        </button>
+        <button mat-raised-button color="warn" routerLink="/pages/product" type="button">
+            <mat-icon>cancel</mat-icon>
+            <span>Cancelar</span>
+        </button>
+    </div>
+</form>

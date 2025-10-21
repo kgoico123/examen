@@ -1,0 +1,7 @@
+/* Estilos básicos para la tabla de laboratorios */
+.mat-elevation-z8 {
+  margin-top: 20px;
+}
+button[mat-fab] {
+  margin-top: 20px;
+}
